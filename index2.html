@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;800&display=swap');
+
+        :root {
+            --bg-color: #08070b;
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Text Effect */
+        .designer-gradient {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        /* Custom Glow Cursor */
+        #cursor-glow {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: 0.1s ease-out;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-glow"></div>
+
+    <header class="fixed top-0 w-full z-50 p-6 flex justify-between items-center backdrop-blur-md">
+        <div class="text-xl font-extrabold tracking-tighter">RJ.Portfolio<span class="text-purple-500">.</span></div>
+        <nav class="hidden md:flex gap-10 text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400">
+            <a href="#home" class="hover:text-white transition">Home</a>
+            <a href="#about" class="hover:text-white transition">About</a>
+            <a href="#work" class="hover:text-white transition">Work</a>
+            <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <a href="Resume.pdf" download="Rahul_Jha_Resume.pdf" class="text-[10px] uppercase font-bold border border-white/10 bg-white/5 px-5 py-2 rounded-full hover:bg-purple-600 hover:border-purple-500 hover:text-white transition flex items-center gap-2" title="Download Resume">
+                <i class="fa-solid fa-file-arrow-down text-xs"></i>
+                <span>Resume</span>
+            </a>
+
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jha552093@gmail.com&su=Portfolio%20Inquiry" target="_blank" class="text-[10px] uppercase font-bold border border-white/20 px-6 py-2 rounded-full bg-white text-black hover:bg-transparent hover:text-white transition">
+                Hire Me
+            </a>
+        </div>
+    </header>
+
+    <main id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-7xl w-full grid md:grid-cols-2 gap-12 items-center">
+            
+            <div class="order-2 md:order-1">
+                <p class="text-purple-500 font-bold tracking-widest text-sm mb-4 uppercase">Frontend Developer</p>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tighter leading-none">
+                    Rahul  <span class="designer-gradient">Jha</span>
+                </h1>
+                <p class="text-gray-400 max-w-md text-lg leading-relaxed mb-8">
+                    I turn complex code into beautiful, user-centric experiences. Based in India, working globally.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#work" class="bg-white text-black px-8 py-4 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-purple-500 hover:text-white transition">View Projects</a>
+                    <div class="flex items-center gap-4 text-gray-400 text-2xl">
+    <a href="https://github.com/jha552093-cyber" target="_blank" class="hover:text-white transition z-20">
+        <i class="fa-brands fa-github"></i>
+    </a>
+    
+    <a href="https://www.linkedin.com/in/rahul-jha-216845384?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="hover:text-white transition z-20">
+        <i class="fa-brands fa-linkedin"></i>
+    </a>
+</div>
+                </div>
+            </div>
+
+            <div class="order-1 md:order-2 relative flex justify-center items-center">
+                <div class="absolute w-[120%] h-[120%] bg-purple-600/20 rounded-full blur-[100px] z-0"></div>
+               <img src="image.jpeg"alt="Rahul Jha Character" 
+     class="w-full max-w-md z-10 animate-float"
+     style="mix-blend-mode: screen; filter: drop-shadow(0 0 50px rgba(168,85,247,0.3));">
+            </div>
+        </div>
+    </main>
+
+    <section id="about" class="min-h-screen py-24 px-6 max-w-7xl mx-auto reveal">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-[0.5em] text-purple-500 mb-4">Background</h2>
+                <h3 class="text-4xl font-extrabold mb-6">Expertise in Modern Web Technologies</h3>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                    As a fresher with a hunger for innovation, I specialize in building responsive, 
+                    animated, and performant web applications using the latest industry standards.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card p-4 rounded-2xl border-l-4 border-purple-500">
+                        <h4 class="font-bold">UI/UX Design</h4>
+                        <p class="text-xs text-gray-500 uppercase mt-1">Figma & Adobe</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl border-l-4 border-pink-500">
+                        <h4 class="font-bold">Development</h4>
+                        <p class="text-xs text-gray-500 uppercase mt-1">React & Tailwind</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+                    <i class="fa-brands fa-html5 text-4xl mb-3 text-orange-500"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">HTML5</span>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+                    <i class="fa-brands fa-css3-alt text-4xl mb-3 text-blue-500"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">CSS3</span>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+                    <i class="fa-brands fa-js text-4xl mb-3 text-yellow-500"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">JS</span>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+                    <i class="fa-brands fa-react text-4xl mb-3 text-cyan-400"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">React</span>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+                    <i class="fa-solid fa-wind text-4xl mb-3 text-sky-400"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Tailwind</span>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+                    <i class="fa-brands fa-git-alt text-4xl mb-3 text-red-500"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Git</span>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+    <i class="fa-brands fa-python text-4xl mb-3 text-blue-400 group-hover:scale-110 transition"></i>
+    <span class="text-[10px] font-bold uppercase tracking-widest text-white">Python</span>
+</div>
+<div class="glass-card p-6 rounded-3xl flex flex-col items-center group hover:bg-white/10 transition">
+    <i class="fa-brands fa-java text-4xl mb-3 text-orange-500 group-hover:scale-110 transition"></i>
+    <span class="text-[10px] font-bold uppercase tracking-widest text-white">Java</span>
+</div>
+            </div>
+        </div>
+    </section>
+    <section id="work" class="min-h-screen py-32 px-6 max-w-7xl mx-auto reveal relative z-10">
+        <h2 class="text-center text-xs font-bold uppercase tracking-[0.5em] text-purple-500 mb-4">Portfolio</h2>
+        <h3 class="text-center text-4xl md:text-5xl font-black uppercase mb-20">Selected <span class="designer-gradient">Works</span></h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+            
+            <div class="group relative overflow-hidden rounded-[2rem] glass-card aspect-video cursor-pointer border border-white/5 hover:border-purple-500/20 transition duration-500">
+                <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8edd86?q=80&w=1000" 
+                     class="w-full h-full object-cover grayscale opacity-30 group-hover:grayscale-0 group-hover:opacity-70 group-hover:scale-102 transition duration-700" alt="Netflix Clone Background">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08070b] via-[#08070b]/80 to-transparent p-8 flex flex-col justify-end">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[8px] bg-red-600 text-white font-extrabold px-2 py-0.5 rounded tracking-wider uppercase">Netflix Clone</span>
+                        <span class="text-[8px] bg-white/10 text-gray-300 font-bold px-2 py-0.5 rounded tracking-wider">TMDB API</span>
+                    </div>
+                    <h4 class="text-2xl font-black tracking-tight text-white group-hover:text-purple-400 transition">Cinematic Web App</h4>
+                    <p class="text-gray-400 text-sm mt-1 max-w-md transform translate-y-2 group-hover:translate-y-0 transition duration-500 opacity-0 group-hover:opacity-100">
+                        A real-time movie exploration application featuring continuous scrolling lanes, interactive dynamic preview carousels, and detailed video preview modals.
+                    </p>
+                    <div class="mt-4 flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <a href="https://github.com/jha552093-cyber/netflix-clone" target="_blank" class="text-xs font-bold uppercase text-white hover:text-purple-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Source Code
+                        </a>
+                        <a href="https://netflix-clone-eunuetwss-jha552093-cybers-projects.vercel.app/" target="_blank" class="text-xs font-bold uppercase text-white hover:text-purple-400 flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live System
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group relative overflow-hidden rounded-[2rem] glass-card aspect-video cursor-pointer border border-white/5 hover:border-purple-500/20 transition duration-500">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000" 
+                     class="w-full h-full object-cover grayscale opacity-30 group-hover:grayscale-0 group-hover:opacity-70 group-hover:scale-102 transition duration-700" alt="AI Project Background">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-[#08070b] via-[#08070b]/80 to-transparent p-8 flex flex-col justify-end">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-[8px] bg-purple-600 text-white font-extrabold px-2 py-0.5 rounded tracking-wider uppercase">AI Integration</span>
+                        <span class="text-[8px] bg-white/10 text-gray-300 font-bold px-2 py-0.5 rounded tracking-wider">Python / OpenAI</span>
+                    </div>
+                    <h4 class="text-2xl font-black tracking-tight text-white group-hover:text-purple-400 transition">AI Resume Analyzer</h4>
+                    <p class="text-gray-400 text-sm mt-1 max-w-md transform translate-y-2 group-hover:translate-y-0 transition duration-500 opacity-0 group-hover:opacity-100">
+                        A smart application that parses PDF resumes using Python, extracts key skills, and leverages AI to score them against target job descriptions.
+                    </p>
+                    <div class="mt-4 flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <a href="https://github.com/jha552093-cyber/ai-resume-analyzer" target="_blank" class="text-xs font-bold uppercase text-white hover:text-purple-400 flex items-center gap-1">
+                            <i class="fa-brands fa-github"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    
+
+    <footer id="contact" class="py-24 px-6 max-w-7xl mx-auto text-center reveal">
+        <div class="glass-card rounded-[3rem] p-16 md:p-32 border border-purple-500/20">
+            <h2 class="text-5xl md:text-8xl font-black tracking-tighter mb-10 leading-none">
+                READY TO <br> <span class="designer-gradient">CONNECT?</span>
+            </h2>
+            <a href="mailto:jha552093@gmail.com" class="inline-block bg-white text-black px-12 py-5 rounded-full font-bold uppercase text-sm tracking-[0.2em] hover:scale-110 transition shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                Email Me
+            </a>
+            
+            <div class="mt-20 flex justify-center gap-10 text-gray-500 uppercase font-bold text-[10px] tracking-widest">
+                <a href="https://www.linkedin.com/in/rahul-jha-216845384?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="hover:text-white">LinkedIn</a>
+                <a href="https://github.com/jha552093-cyber" class="hover:text-white">GitHub</a>
+                <a href="https://x.com/RahulJha1918795" class="hover:text-white">Twitter</a>
+            </div>
+            <p class="mt-10 text-[8px] text-gray-700 tracking-[0.5em]">&copy; 2026 RAHUL JHA. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mouse Glow Effect
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // 2. Scroll Reveal Effect
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Initial check on load
+        reveal();
+    </script>
+</body>
+</html>
